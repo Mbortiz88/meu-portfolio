@@ -100,93 +100,13 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   const elementosParaAnimar = document.querySelectorAll(
-    ".habilidade-card, .contato-item, .link-contato",
+    ".habilidade-card, .projeto-card, .contato-item, .link-contato",
   );
 
   elementosParaAnimar.forEach((elemento) => observador.observe(elemento));
 
   /* =========================================
-     4. CARREGAR PROJETOS AUTOMATICAMENTE DO GITHUB
-  ========================================= */
-  const containerProjetos = document.getElementById("lista-projetos-github");
-  const USUARIO_GITHUB = "Mbortiz88";
-
-  async function carregarProjetosGitHub() {
-    if (!containerProjetos) return;
-
-    try {
-      const resposta = await fetch(
-        `https://api.github.com/users/${USUARIO_GITHUB}/repos?sort=updated&per_page=6`,
-      );
-
-      if (!resposta.ok) {
-        throw new Error("Não foi possível carregar os repositórios.");
-      }
-
-      const repositorios = await resposta.json();
-
-      // Filtra para esconder forks ou o repositório de perfil
-      const reposFiltrados = repositorios.filter(
-        (repo) =>
-          !repo.fork &&
-          repo.name.toLowerCase() !== USUARIO_GITHUB.toLowerCase(),
-      );
-
-      containerProjetos.innerHTML = "";
-
-      if (reposFiltrados.length === 0) {
-        containerProjetos.innerHTML =
-          '<p class="carregando-projetos">Nenhum projeto público encontrado no momento.</p>';
-        return;
-      }
-
-      reposFiltrados.forEach((repo) => {
-        const nomeFormatado = repo.name.replace(/-/g, " ");
-        const descricao =
-          repo.description || "Projeto desenvolvido e publicado no GitHub.";
-        const linguagem = repo.language || "Web";
-
-        const linkOnlineHtml = repo.homepage
-          ? `<a href="${repo.homepage}" target="_blank" title="Acessar Projeto Online">
-               <span class="material-symbols-outlined">open_in_new</span>
-             </a>`
-          : "";
-
-        const card = document.createElement("article");
-        card.classList.add("projeto-card");
-
-        card.innerHTML = `
-          <div class="projeto-topo">
-            <span class="material-symbols-outlined projeto-folder">folder_open</span>
-            <div class="projeto-links">
-              <a href="${repo.html_url}" target="_blank" title="Ver Código no GitHub">
-                <i class="fa-brands fa-github"></i>
-              </a>
-              ${linkOnlineHtml}
-            </div>
-          </div>
-          <h3>${nomeFormatado}</h3>
-          <p>${descricao}</p>
-          <div class="projeto-tags">
-            <span>${linguagem}</span>
-            <span>★ ${repo.stargazers_count}</span>
-          </div>
-        `;
-
-        containerProjetos.appendChild(card);
-        observador.observe(card);
-      });
-    } catch (erro) {
-      console.error("Erro ao buscar GitHub:", erro);
-      containerProjetos.innerHTML =
-        '<p class="carregando-projetos">Erro ao carregar projetos do GitHub. Tente atualizar a página.</p>';
-    }
-  }
-
-  carregarProjetosGitHub();
-
-  /* =========================================
-     5. COPIAR E-MAIL COM NOTIFICAÇÃO TOAST
+     4. COPIAR E-MAIL COM NOTIFICAÇÃO TOAST
   ========================================= */
   const btnCopiarEmail = document.getElementById("btn-copiar-email");
   const textoEmail = document.getElementById("texto-email");
@@ -207,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================
-     6. EFEITO DE DIGITAÇÃO (MÁQUINA DE ESCREVER)
+     5. EFEITO DE DIGITAÇÃO (MÁQUINA DE ESCREVER)
   ========================================= */
   const elementoOla = document.getElementById("texto-ola");
   const elementoNome = document.getElementById("texto-nome");
@@ -250,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* =========================================
-     7. FUNDO TECNOLÓGICO INTERATIVO (SUAVE)
+     6. FUNDO TECNOLÓGICO INTERATIVO (SUAVE)
   ========================================= */
   const canvas = document.getElementById("canvas-rede");
   if (canvas) {
