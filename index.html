@@ -3,12 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfólio | Matheus Ortiz</title>
-    <link
-      rel="icon"
-      href="img/MBOsimbolo_preto_fundo_branco.png"
-      type="image/png"
-    />
+    <title>Portfólio | Mbortiz&lt;/&gt;</title>
+    <link rel="icon" href="img/logo-mbortiz.png" type="image/png" />
 
     <!-- Google Fonts & Icons -->
     <link
@@ -19,8 +15,6 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css"
     />
-
-    <!-- ADICIONADO: Biblioteca do FontAwesome para os logotipos oficiais -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -30,24 +24,26 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- Fundo Tecnológico Interativo (Suave) + Linha Laser Neon -->
+    <canvas id="canvas-rede"></canvas>
+    <div class="scanner-neon"></div>
+
     <!-- =========================================
        1. CABEÇALHO E NAVEGAÇÃO
     ========================================= -->
     <header class="cabecalho">
-      <!-- Ícone do Menu Hambúrguer na Esquerda -->
       <span class="material-symbols-outlined" id="icone-menu" title="Abrir menu"
         >menu</span
       >
-      <h1 class="logo">Portfólio</h1>
+      <h1 class="logo logo-gradiente">Mbortiz<span>&lt;/&gt;</span></h1>
 
-      <!-- Botão de Alternar Tema -->
       <div class="toggle-tema" id="btn-tema" title="Alternar tema">
         <span class="material-symbols-outlined" id="icone-tema">toggle_on</span>
       </div>
     </header>
 
     <!-- =========================================
-       2. MENU LATERAL (SIDEBAR)
+       2. MENU FULL-SCREEN (SOBREPOSIÇÃO DESFOCADA)
     ========================================= -->
     <nav class="menu-lateral" id="menu-lateral">
       <div class="menu-cabecalho">
@@ -65,6 +61,7 @@
           <li><a href="#inicio">Início</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#projetos">Projetos</a></li>
           <li><a href="#contatos">Contatos</a></li>
         </ul>
       </div>
@@ -74,19 +71,23 @@
        3. SEÇÃO PRINCIPAL (APRESENTAÇÃO + SOBRE MIM)
     ========================================= -->
     <main>
-      <!-- Seção Apresentação / Hero -->
       <section class="apresentacao" id="inicio">
         <div class="apresentacao-conteudo">
+          <span class="tag-topo">// design + código · front-end</span>
           <h1>
-            <span id="texto-ola">Olá, eu sou o</span> <br />
-            <strong class="destaque-roxo" id="texto-nome">Matheus Ortiz</strong>
+            <span id="texto-ola">Olá, eu sou</span> <br />
+            <strong class="destaque-gradiente" id="texto-nome"
+              >Matheus Ortiz&lt;/&gt;</strong
+            >
           </h1>
-          <p class="subtitulo" id="texto-cargo">Desenvolvedor Front-end</p>
+          <p class="subtitulo" id="texto-cargo">
+            &gt; Programador Front-end (Web Designer)
+          </p>
 
           <div class="tech-icons">
-            <i class="devicon-html5-plain"></i>
-            <i class="devicon-css3-plain"></i>
-            <i class="devicon-javascript-plain"></i>
+            <i class="devicon-html5-plain" title="HTML5"></i>
+            <i class="devicon-css3-plain" title="CSS3"></i>
+            <i class="devicon-javascript-plain" title="JavaScript"></i>
             <i class="devicon-react-original" title="React"></i>
             <i class="devicon-typescript-plain" title="TypeScript"></i>
           </div>
@@ -112,13 +113,12 @@
         </div>
 
         <div class="apresentacao-imagem">
-          <!-- Foto com link para o GitHub -->
           <a
             href="https://github.com/Mbortiz88"
             target="_blank"
             title="Acessar meu GitHub"
           >
-            <img src="img/Foto de perfil.png" alt="Foto do Matheus Ortiz" />
+            <img src="img/foto-logo.png" alt="Foto de Matheus Ortiz" />
           </a>
         </div>
       </section>
@@ -127,8 +127,8 @@
       <section class="sobre-mim" id="sobre">
         <h2>Sobre mim</h2>
         <p>
-          Sou um estudante de tecnologia apaixonado por criar experiências
-          digitais e resolver problemas através do código. Atuo focado em
+          Sou um desenvolvedor apaixonado por criar experiências digitais e
+          resolver problemas reais através do código. Atuo focado em
           <span class="destaque-texto">Desenvolvimento Front-end</span>,
           construindo interfaces modernas, interativas e responsivas utilizando
           <span class="destaque-texto"
@@ -173,19 +173,35 @@
     </section>
 
     <!-- =========================================
-       5. SEÇÃO CONTATOS
+       5. SEÇÃO PROJETOS (AUTOMÁTICO VIA GITHUB)
+    ========================================= -->
+    <section class="projetos" id="projetos">
+      <h2>Projetos em Destaque</h2>
+
+      <!-- O JavaScript injeta os repositórios do GitHub aqui dentro -->
+      <div class="projetos-grid" id="lista-projetos-github">
+        <p class="carregando-projetos">Buscando projetos no GitHub...</p>
+      </div>
+    </section>
+
+    <!-- =========================================
+       6. SEÇÃO CONTATOS
     ========================================= -->
     <section class="contatos" id="contatos">
       <h2>Contatos</h2>
 
       <div class="contatos-lista">
-        <!-- E-mail -->
-        <div class="contato-item">
+        <!-- E-mail com cópia automática -->
+        <div
+          class="contato-item"
+          id="btn-copiar-email"
+          title="Clique para copiar o e-mail"
+        >
           <div class="contato-icone">
             <span class="material-symbols-outlined">mail</span>
           </div>
           <h3>E-mail</h3>
-          <p>matheus.ortiz@gmail.com</p>
+          <p id="texto-email">matheus.ortiz@gmail.com</p>
         </div>
 
         <!-- Telefone -->
@@ -228,14 +244,23 @@
         </a>
       </div>
     </section>
+
+    <!-- Notificação Flutuante (Toast) -->
+    <div id="toast-notificacao" class="toast">
+      E-mail copiado para a área de transferência!
+    </div>
+
     <!-- =========================================
        RODAPÉ (FOOTER)
     ========================================= -->
     <footer class="rodape">
-      <p>&copy; 2026 Matheus Ortiz. Todos os direitos reservados.</p>
+      <p>
+        &copy; 2026 Mbortiz&lt;/&gt; · Matheus Ortiz. Todos os direitos
+        reservados.
+      </p>
     </footer>
 
-    <!-- Seu JavaScript -->
+    <!-- JavaScript -->
     <script src="script.js"></script>
   </body>
 </html>
