@@ -488,127 +488,103 @@ main {
 }
 
 /* =========================================
-   7. SEÇÃO PROJETOS (GITHUB API)
+   7. SEÇÃO PROJETOS (ESTILO CARD HABILIDADES)
 ========================================= */
 .projetos {
-  max-width: 1050px;
+  max-width: 1000px;
   width: 100%;
   text-align: center;
   margin: 180px auto 100px auto;
-  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   position: relative;
   z-index: 10;
 }
 
 .projetos h2 {
   font-size: 32px;
-  margin-bottom: 50px;
+  margin-bottom: 60px;
   color: #ffffff;
-}
-
-.carregando-projetos {
-  grid-column: 1 / -1;
-  color: #a8a8b3;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 15px;
 }
 
 .projetos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 25px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
   width: 100%;
 }
 
-.projeto-card {
+a.projeto-card {
   background-color: var(--card-fundo);
-  border: 1px solid #272733;
   border-bottom: 3px solid var(--cor-primaria);
-  border-radius: 10px;
-  padding: 28px 24px;
-  text-align: left;
+  border-radius: 8px;
+  width: 185px;
+  height: 175px;
+  padding: 20px;
+  text-decoration: none;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  position: relative;
+  z-index: 2;
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateX(-150px);
   transition:
-    transform 0.5s ease-out,
-    opacity 0.5s ease-out,
-    border-color 0.3s ease,
+    transform 0.6s ease-out,
+    opacity 0.6s ease-out,
+    background-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-.projeto-card:hover {
-  transform: translateY(-8px) !important;
-  border-color: var(--cor-primaria);
-  box-shadow: 0 12px 25px rgba(255, 42, 95, 0.18);
+a.projeto-card:hover {
+  transform: translateY(-10px) translateX(0) !important;
+  background-color: var(--card-hover);
+  box-shadow: 0 10px 25px rgba(255, 42, 95, 0.25);
 }
 
-.projeto-topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.projeto-folder {
-  font-size: 36px !important;
-  color: var(--cor-primaria);
-}
-
-.projeto-links {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-}
-
-.projeto-links a {
-  color: #a8a8b3;
-  font-size: 22px;
-  text-decoration: none;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-  display: flex;
-  align-items: center;
-}
-
-.projeto-links a:hover {
+a.projeto-card span {
+  font-size: 15px;
+  font-weight: 600;
   color: var(--cor-secundaria);
-  transform: scale(1.15);
+  margin-bottom: 18px;
+  transition: color 0.3s ease;
 }
 
-.projeto-card h3 {
-  font-size: 20px;
+a.projeto-card:hover span {
   color: #ffffff;
-  margin-bottom: 12px;
-  text-transform: capitalize;
 }
 
-.projeto-card p {
-  font-size: 14px;
-  color: #a8a8b3;
-  line-height: 1.6;
-  margin-bottom: 20px;
-  flex: 1;
+a.projeto-card i {
+  font-size: 54px;
+  color: var(--cor-primaria);
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
 }
 
-.projeto-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.projeto-tags span {
-  font-size: 12px;
-  font-family: monospace;
-  background-color: rgba(255, 42, 95, 0.12);
+a.projeto-card:hover i {
+  transform: scale(1.12);
   color: var(--cor-secundaria);
-  padding: 4px 10px;
-  border-radius: 4px;
-  border: 1px solid rgba(255, 42, 95, 0.3);
+}
+
+/* Cascata de animação dos projetos */
+a.projeto-card:nth-child(1) {
+  transition-delay: 0.1s;
+}
+a.projeto-card:nth-child(2) {
+  transition-delay: 0.2s;
+}
+a.projeto-card:nth-child(3) {
+  transition-delay: 0.3s;
+}
+a.projeto-card:nth-child(4) {
+  transition-delay: 0.4s;
 }
 
 /* =========================================
@@ -721,15 +697,10 @@ a.link-contato:hover h3 {
   color: var(--cor-secundaria);
 }
 
-/* --- CLASSES ATIVADORAS DA ANIMAÇÃO (JS) --- */
+/* --- CLASSE ATIVADORA DA ANIMAÇÃO (JS) --- */
 .mostrar {
   opacity: 1 !important;
   transform: translateX(0) !important;
-}
-
-.projeto-card.mostrar {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
 }
 
 /* Cascata das Habilidades e Contatos */
@@ -816,14 +787,12 @@ body.light-mode .btn-secundario:hover {
 body.light-mode .sobre-mim h2,
 body.light-mode .habilidades h2,
 body.light-mode .projetos h2,
-body.light-mode .projeto-card h3,
 body.light-mode .contatos h2,
 body.light-mode .contato-item h3 {
   color: #121214;
 }
 
 body.light-mode .sobre-mim p,
-body.light-mode .projeto-card p,
 body.light-mode .contato-item p {
   color: #52525b;
 }
@@ -838,24 +807,22 @@ body.light-mode .contato-icone {
 }
 
 body.light-mode .habilidade-card,
-body.light-mode .projeto-card,
+body.light-mode a.projeto-card,
 body.light-mode .contato-item,
 body.light-mode a.link-contato {
   background-color: #ffffff;
-  border-color: #dcdce0;
-  border-bottom: 3px solid var(--cor-primaria);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 body.light-mode .habilidade-card:hover,
+body.light-mode a.projeto-card:hover,
 body.light-mode .contato-item:hover,
 body.light-mode a.link-contato:hover {
   background-color: #f9f9fa;
 }
 
-body.light-mode .projeto-tags span {
-  color: #c92a2a;
-  background-color: rgba(255, 42, 95, 0.08);
+body.light-mode a.projeto-card:hover span {
+  color: #121214;
 }
 
 body.light-mode .mensagem-bem-vindo {
@@ -1052,15 +1019,17 @@ body.light-mode .rodape {
     height: 240px;
   }
 
-  .habilidades-grid {
+  .habilidades-grid,
+  .projetos-grid {
     flex-wrap: wrap;
     justify-content: center;
     gap: 15px;
   }
 
-  .habilidade-card {
-    width: 130px;
-    height: 130px;
+  .habilidade-card,
+  a.projeto-card {
+    width: 140px;
+    height: 140px;
     transform: translateY(50px);
   }
 
