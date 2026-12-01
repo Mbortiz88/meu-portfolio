@@ -1,12 +1,19 @@
 /* =========================================
-   1. CONFIGURAÇÕES GERAIS E RESET
+   1. VARIÁVEIS DE IDENTIDADE VISUAL E RESET
 ========================================= */
-/* Torna a rolagem suave ao clicar nos links do menu */
+:root {
+  --cor-primaria: #ff2a5f;
+  --cor-secundaria: #ff7b63;
+  --gradiente-marca: linear-gradient(90deg, #ff2a5f 0%, #ff7b63 100%);
+  --fundo-profundo: #0b0a10;
+  --card-fundo: #14151f;
+  --card-hover: #1a1b26;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Adiciona uma folga no topo para o título não ficar escondido atrás do cabeçalho fixo */
 section {
   scroll-margin-top: 100px;
 }
@@ -18,14 +25,14 @@ section {
 }
 
 body {
-  background-color: #0f1016;
+  background-color: var(--fundo-profundo);
   color: #f8f8f2;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  position: relative; /* Adicionamos isso para o fundo fantasma funcionar */
+  position: relative;
 }
 
 /* =========================================
@@ -36,11 +43,12 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 20px 50px;
-  border-bottom: 1px solid #e52e2e;
+  border-bottom: 1px solid rgba(255, 42, 95, 0.4);
   height: 80px;
   position: sticky;
   top: 0;
-  background-color: #0f1016;
+  background-color: rgba(11, 10, 16, 0.92);
+  backdrop-filter: blur(8px);
   z-index: 100;
 }
 
@@ -48,9 +56,16 @@ body {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 20px;
-  font-weight: bold;
-  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo-gradiente {
+  background: var(--gradiente-marca);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .toggle-tema {
@@ -60,7 +75,7 @@ body {
 
 .toggle-tema span {
   font-size: 40px !important;
-  color: #e52e2e;
+  color: var(--cor-primaria);
 }
 
 /* =========================================
@@ -77,29 +92,24 @@ body {
 }
 
 #icone-menu:hover {
-  color: #e52e2e;
+  color: var(--cor-primaria);
   transform: scale(1.1);
 }
 
-/* O novo menu em tela cheia */
 .menu-lateral {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
-  /* Fundo preto semi-transparente */
-  background-color: rgba(15, 16, 22, 0.85);
-  /* O truque mágico do desfoque (Blur) */
+  background-color: rgba(11, 10, 16, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Centraliza verticalmente */
-  align-items: center; /* Centraliza horizontalmente */
-
-  /* Animação de fade (escondido por padrão) */
+  justify-content: center;
+  align-items: center;
   opacity: 0;
   visibility: hidden;
   transition:
@@ -107,27 +117,24 @@ body {
     visibility 0.4s ease;
 }
 
-/* Quando o JavaScript adiciona a classe ativo, ele aparece suavemente */
 .menu-lateral.ativo {
   opacity: 1;
   visibility: visible;
 }
 
-/* Cabecalho do menu (onde fica o botão de fechar) */
 .menu-cabecalho {
   position: absolute;
   top: 40px;
-  right: 60px; /* Joga o botão de fechar pro canto superior direito */
+  right: 60px;
   border-bottom: none;
 }
 
-/* Escondemos o título "Menu" antigo para ficar igual ao seu exemplo limpo */
 .menu-cabecalho h2 {
   display: none;
 }
 
 #btn-fechar {
-  font-size: 50px; /* Um 'X' bem maior */
+  font-size: 50px;
   color: #a8a8b3;
   cursor: pointer;
   transition:
@@ -137,7 +144,7 @@ body {
 }
 
 #btn-fechar:hover {
-  color: #e52e2e;
+  color: var(--cor-primaria);
   transform: scale(1.2);
 }
 
@@ -146,10 +153,10 @@ body {
 }
 
 .mensagem-bem-vindo {
-  color: #e52e2e; /* Usando o vermelho padrão do seu portfólio */
+  color: var(--cor-secundaria);
   font-size: 28px;
   font-weight: bold;
-  margin-bottom: 40px; /* Dá o espaçamento entre a frase e os links */
+  margin-bottom: 40px;
 }
 
 .menu-conteudo ul {
@@ -157,13 +164,13 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 35px; /* Espaço maior entre as palavras */
+  gap: 32px;
 }
 
 .menu-conteudo ul li a {
   color: #ffffff;
   text-decoration: none;
-  font-size: 32px; /* Letras maiores, como no exemplo */
+  font-size: 32px;
   font-weight: bold;
   transition:
     color 0.2s ease,
@@ -171,12 +178,9 @@ body {
   display: block;
 }
 
-/* Quando passar o mouse nas palavras do menu */
 .menu-conteudo ul li a:hover {
-  color: #e52e2e;
-  transform: scale(
-    1.1
-  ); /* Dá um leve zoom na palavra em vez de empurrar pro lado */
+  color: var(--cor-primaria);
+  transform: scale(1.1);
 }
 
 /* =========================================
@@ -188,7 +192,7 @@ main {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 60px 80px;
+  padding: 0 80px 60px 80px;
   width: 100%;
 }
 
@@ -199,29 +203,46 @@ main {
   gap: 40px;
   width: 100%;
   max-width: 95%;
+  min-height: calc(100vh - 80px);
   padding: 0 40px;
   margin-bottom: 60px;
 }
 
 .apresentacao-conteudo {
-  max-width: 550px;
+  max-width: 600px;
   text-align: left;
 }
 
-.apresentacao-conteudo h1 {
-  font-size: 48px;
-  line-height: 1.2;
-  margin-bottom: 15px;
+.tag-topo {
+  display: inline-block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  color: #8b8b99;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
 }
 
-.destaque-roxo {
-  color: #e52e2e;
+.apresentacao-conteudo h1 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.destaque-gradiente {
+  background: var(--gradiente-marca);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
 }
 
 .subtitulo {
-  font-size: 22px;
-  color: #a8a8b3;
-  margin-bottom: 20px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 24px;
 }
 
 /* Ícones das Tecnologias na Apresentação */
@@ -229,8 +250,16 @@ main {
   display: flex;
   gap: 20px;
   font-size: 40px;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
   justify-content: flex-start;
+}
+
+.tech-icons i {
+  transition: transform 0.3s ease;
+}
+
+.tech-icons i:hover {
+  transform: translateY(-5px) scale(1.15);
 }
 
 .tech-icons i.devicon-html5-plain {
@@ -263,22 +292,34 @@ main {
   font-size: 16px;
   font-weight: bold;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
   transition:
-    background-color 0.3s ease,
+    filter 0.3s ease,
     border-color 0.3s ease,
     transform 0.3s ease;
 }
 
+.botoes a i {
+  font-size: 20px !important;
+}
+
 .btn-primario {
-  background-color: #e52e2e;
+  background: var(--gradiente-marca);
   color: #ffffff;
-  border: 2px solid #e52e2e;
+  border: none;
+  box-shadow: 0 4px 15px rgba(255, 42, 95, 0.35);
 }
 
 .btn-primario:hover {
-  background-color: #ff3b3b;
-  border-color: #ff3b3b;
+  filter: brightness(1.12);
   transform: scale(1.05);
+}
+
+.btn-primario i.fa-linkedin {
+  color: #ffffff !important;
 }
 
 .btn-secundario {
@@ -288,11 +329,15 @@ main {
 }
 
 .btn-secundario:hover {
-  border-color: #e52e2e;
+  border-color: var(--cor-primaria);
   transform: scale(1.05);
 }
 
-/* Imagem de Perfil */
+.btn-secundario i.fa-whatsapp {
+  color: #25d366 !important;
+}
+
+/* Imagem Circular do Logo */
 .apresentacao-imagem {
   display: flex;
   justify-content: center;
@@ -304,16 +349,19 @@ main {
   height: 350px;
   object-fit: cover;
   border-radius: 50%;
-  border: 8px solid #e52e2e;
-  box-shadow: 0 0 50px rgba(229, 46, 46, 0.3);
+  border: 4px solid rgba(255, 42, 95, 0.6);
+  background-color: var(--fundo-profundo);
+  box-shadow: 0 0 45px rgba(255, 42, 95, 0.25);
   transition:
     transform 0.3s ease,
+    border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
 .apresentacao-imagem img:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 80px rgba(229, 46, 46, 0.6);
+  border-color: var(--cor-secundaria);
+  box-shadow: 0 0 70px rgba(255, 123, 99, 0.45);
   cursor: pointer;
 }
 
@@ -324,7 +372,7 @@ main {
   max-width: 900px;
   width: 100%;
   text-align: center;
-  margin-top: 100px; /* <--- Aumentamos de 20px para 100px para empurrar para baixo */
+  margin-top: 100px;
   margin-bottom: 40px;
   display: flex;
   flex-direction: column;
@@ -346,18 +394,18 @@ main {
 }
 
 .destaque-texto {
-  color: #e52e2e;
+  color: var(--cor-secundaria);
   font-weight: bold;
 }
 
 /* =========================================
-   6. SEÇÃO HABILIDADES (C/ ANIMAÇÃO DA ESQUERDA)
+   6. SEÇÃO HABILIDADES
 ========================================= */
 .habilidades {
   max-width: 1000px;
   width: 100%;
   text-align: center;
-  margin: 200px auto 100px auto;
+  margin: 180px auto 100px auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -372,19 +420,18 @@ main {
 }
 
 .habilidades-grid {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
   gap: 30px;
   width: 100%;
-  margin-top: 0;
 }
 
 .habilidade-card {
-  background-color: #14151f !important;
-  border-bottom: 3px solid #e52e2e;
+  background-color: var(--card-fundo);
+  border-bottom: 3px solid var(--cor-primaria);
   border-radius: 8px;
   width: 160px;
   height: 160px;
@@ -399,20 +446,19 @@ main {
     background-color 0.3s ease;
   position: relative;
   z-index: 2;
-
   opacity: 0;
   transform: translateX(-150px);
 }
 
 .habilidade-card:hover {
   transform: translateY(-10px) translateX(0) !important;
-  background-color: #1a1b26 !important;
+  background-color: var(--card-hover);
 }
 
 .habilidade-card span {
   font-size: 14px;
   font-weight: 600;
-  color: #e52e2e;
+  color: var(--cor-secundaria);
   margin-bottom: 15px;
 }
 
@@ -428,31 +474,151 @@ main {
 .habilidade-card i.devicon-html5-plain {
   color: #e34f26;
 }
-
 .habilidade-card i.devicon-css3-plain {
   color: #1572b6;
 }
-
 .habilidade-card i.devicon-javascript-plain {
   color: #f7df1e;
 }
-
 .habilidade-card i.devicon-react-original {
   color: #61dafb;
 }
-
 .habilidade-card i.devicon-typescript-plain {
   color: #3178c6;
 }
 
 /* =========================================
-   7. SEÇÃO CONTATOS (C/ FUNDO SÓLIDO E ANIMAÇÃO)
+   7. SEÇÃO PROJETOS (GITHUB API)
+========================================= */
+.projetos {
+  max-width: 1050px;
+  width: 100%;
+  text-align: center;
+  margin: 180px auto 100px auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.projetos h2 {
+  font-size: 32px;
+  margin-bottom: 50px;
+  color: #ffffff;
+}
+
+.carregando-projetos {
+  grid-column: 1 / -1;
+  color: #a8a8b3;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+}
+
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+.projeto-card {
+  background-color: var(--card-fundo);
+  border: 1px solid #272733;
+  border-bottom: 3px solid var(--cor-primaria);
+  border-radius: 10px;
+  padding: 28px 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    transform 0.5s ease-out,
+    opacity 0.5s ease-out,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.projeto-card:hover {
+  transform: translateY(-8px) !important;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 12px 25px rgba(255, 42, 95, 0.18);
+}
+
+.projeto-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.projeto-folder {
+  font-size: 36px !important;
+  color: var(--cor-primaria);
+}
+
+.projeto-links {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.projeto-links a {
+  color: #a8a8b3;
+  font-size: 22px;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.projeto-links a:hover {
+  color: var(--cor-secundaria);
+  transform: scale(1.15);
+}
+
+.projeto-card h3 {
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+
+.projeto-card p {
+  font-size: 14px;
+  color: #a8a8b3;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.projeto-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.projeto-tags span {
+  font-size: 12px;
+  font-family: monospace;
+  background-color: rgba(255, 42, 95, 0.12);
+  color: var(--cor-secundaria);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 42, 95, 0.3);
+}
+
+/* =========================================
+   8. SEÇÃO CONTATOS
 ========================================= */
 .contatos {
   max-width: 1000px;
   width: 100%;
   text-align: center;
-  margin: 200px auto 60px auto;
+  margin: 180px auto 60px auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -475,7 +641,7 @@ main {
 
 .contato-item,
 a.link-contato {
-  background-color: #14151f !important;
+  background-color: var(--card-fundo);
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
@@ -483,12 +649,11 @@ a.link-contato {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  width: 180px;
+  width: 195px;
   text-decoration: none;
   cursor: pointer;
   position: relative;
   z-index: 2;
-
   opacity: 0;
   transform: translateX(-150px);
   transition:
@@ -500,14 +665,14 @@ a.link-contato {
 
 .contato-item:hover,
 a.link-contato:hover {
-  background-color: #1a1b26 !important;
+  background-color: var(--card-hover);
   transform: translateY(-10px) translateX(0) !important;
 }
 
 .contato-icone {
   width: 60px;
   height: 60px;
-  background-color: #1a1b26;
+  background-color: var(--card-hover);
   border: 2px solid #272733;
   border-radius: 50%;
   display: flex;
@@ -521,13 +686,13 @@ a.link-contato:hover {
 
 .contato-item:hover .contato-icone,
 a.link-contato:hover .contato-icone {
-  border-color: #e52e2e;
+  border-color: var(--cor-primaria);
   transform: scale(1.05);
 }
 
 .contato-icone span {
   font-size: 26px !important;
-  color: #e52e2e;
+  color: var(--cor-primaria);
   transition: transform 0.3s ease;
 }
 
@@ -546,19 +711,25 @@ a.link-contato h3 {
 
 .contato-item p,
 a.link-contato p {
-  font-size: 14px;
+  font-size: 13px;
   color: #a8a8b3;
   transition: color 0.3s ease;
 }
 
+.contato-item:hover h3,
 a.link-contato:hover h3 {
-  color: #e52e2e;
+  color: var(--cor-secundaria);
 }
 
-/* --- CLASSE ATIVADORA DA ANIMAÇÃO (JS) --- */
+/* --- CLASSES ATIVADORAS DA ANIMAÇÃO (JS) --- */
 .mostrar {
   opacity: 1 !important;
   transform: translateX(0) !important;
+}
+
+.projeto-card.mostrar {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
 }
 
 /* Cascata das Habilidades e Contatos */
@@ -587,7 +758,7 @@ a.link-contato:hover h3 {
 }
 
 /* =========================================
-   8. TEMA CLARO (LIGHT MODE COMPLETO)
+   9. TEMA CLARO (LIGHT MODE COMPLETO)
 ========================================= */
 body.light-mode {
   background-color: #f4f4f5;
@@ -595,23 +766,19 @@ body.light-mode {
 }
 
 body.light-mode .cabecalho {
-  background-color: #f4f4f5;
+  background-color: rgba(244, 244, 245, 0.92);
   border-bottom: 1px solid #dcdce0;
-}
-body.light-mode .logo {
-  color: #121214;
 }
 
 body.light-mode #icone-menu {
   color: #121214;
 }
 body.light-mode #icone-menu:hover {
-  color: #e52e2e;
+  color: var(--cor-primaria);
 }
 
-/* CORREÇÃO DO MENU NO MODO CLARO (Sem borda e fundo branco translúcido) */
 body.light-mode .menu-lateral {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.9);
   border-right: none;
 }
 
@@ -619,16 +786,20 @@ body.light-mode #btn-fechar {
   color: #52525b;
 }
 body.light-mode #btn-fechar:hover {
-  color: #e52e2e;
+  color: var(--cor-primaria);
 }
 body.light-mode .menu-conteudo ul li a {
   color: #121214;
 }
 body.light-mode .menu-conteudo ul li a:hover {
-  color: #e52e2e;
+  color: var(--cor-primaria);
 }
 
 body.light-mode .subtitulo {
+  color: #121214;
+}
+
+body.light-mode .tag-topo {
   color: #52525b;
 }
 
@@ -642,38 +813,49 @@ body.light-mode .btn-secundario:hover {
   color: #ffffff;
 }
 
-body.light-mode .sobre-mim h2 {
-  color: #121214;
-}
-body.light-mode .sobre-mim p {
-  color: #52525b;
-}
-
+body.light-mode .sobre-mim h2,
 body.light-mode .habilidades h2,
+body.light-mode .projetos h2,
+body.light-mode .projeto-card h3,
 body.light-mode .contatos h2,
 body.light-mode .contato-item h3 {
   color: #121214;
 }
 
+body.light-mode .sobre-mim p,
+body.light-mode .projeto-card p,
 body.light-mode .contato-item p {
   color: #52525b;
 }
+
+body.light-mode .destaque-texto {
+  color: var(--cor-primaria);
+}
+
 body.light-mode .contato-icone {
   background-color: #ffffff;
   border: 2px solid #dcdce0;
 }
 
 body.light-mode .habilidade-card,
+body.light-mode .projeto-card,
 body.light-mode .contato-item,
 body.light-mode a.link-contato {
-  background-color: #ffffff !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+  border-color: #dcdce0;
+  border-bottom: 3px solid var(--cor-primaria);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 body.light-mode .habilidade-card:hover,
 body.light-mode .contato-item:hover,
 body.light-mode a.link-contato:hover {
-  background-color: #f9f9fa !important;
+  background-color: #f9f9fa;
+}
+
+body.light-mode .projeto-tags span {
+  color: #c92a2a;
+  background-color: rgba(255, 42, 95, 0.08);
 }
 
 body.light-mode .mensagem-bem-vindo {
@@ -681,7 +863,7 @@ body.light-mode .mensagem-bem-vindo {
 }
 
 /* =========================================
-   FUNDO TECNOLÓGICO
+   10. FUNDO TECNOLÓGICO (GRADE + REDE SUTIL + LASER)
 ========================================= */
 body::before {
   content: "";
@@ -690,22 +872,20 @@ body::before {
   left: 0;
   width: 100vw;
   height: 100vh;
-
   background-image:
     radial-gradient(
       circle at 50% 20%,
-      rgba(229, 46, 46, 0.15) 0%,
+      rgba(255, 42, 95, 0.14) 0%,
       transparent 60%
     ),
-    linear-gradient(rgba(229, 46, 46, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(229, 46, 46, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(255, 42, 95, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 42, 95, 0.08) 1px, transparent 1px);
   background-size:
     100% 100%,
     50px 50px,
     50px 50px;
   background-position: center center;
-
-  z-index: -1;
+  z-index: -3;
   pointer-events: none;
 }
 
@@ -713,14 +893,64 @@ body.light-mode::before {
   display: none;
 }
 
-/* =========================================
-   9. EFEITO DE DIGITAÇÃO (CURSOR)
-========================================= */
+#canvas-rede {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.scanner-neon {
+  position: fixed;
+  top: -10px;
+  left: 0;
+  width: 100vw;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 42, 95, 0.15) 25%,
+    rgba(255, 42, 95, 0.65) 50%,
+    rgba(255, 42, 95, 0.15) 75%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px 1px rgba(255, 42, 95, 0.4);
+  z-index: -1;
+  pointer-events: none;
+  animation: varreduraLaser 9s linear infinite;
+}
+
+@keyframes varreduraLaser {
+  0% {
+    top: -5%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    top: 105%;
+    opacity: 0;
+  }
+}
+
+body.light-mode .scanner-neon {
+  opacity: 0.25;
+}
+
 .cursor-ativo::after {
   content: "|";
   margin-left: 4px;
-  color: #e52e2e;
-  animation: piscaCursor 0.7s infinite;
+  color: var(--cor-secundaria);
+  font-weight: 300;
+  animation: piscaCursor 0.8s infinite;
 }
 
 @keyframes piscaCursor {
@@ -734,47 +964,66 @@ body.light-mode::before {
 }
 
 /* =========================================
-   10. ALINHAMENTO DOS ÍCONES NOS BOTÕES
+   11. NOTIFICAÇÃO TOAST & RODAPÉ
 ========================================= */
-.botoes a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px; /* Espaço entre o ícone e o texto */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: var(--card-hover);
+  color: #ffffff;
+  border-left: 4px solid var(--cor-primaria);
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
 }
 
-.botoes a i {
-  font-size: 20px !important; /* Tamanho proporcional do logo */
+.toast.visivel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
 }
 
-/* =========================================
-   11. CORES E ESTILO DOS ÍCONES DOS BOTÕES
-========================================= */
-
-/* Deixa o ícone do LinkedIn inteiro branco para destacar no botão vermelho */
-.btn-primario i.fa-linkedin {
-  color: #ffffff !important;
+.rodape {
+  text-align: center;
+  padding: 25px 20px;
+  margin-top: 60px;
+  color: #a8a8b3;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 42, 95, 0.25);
+  background-color: transparent;
+  width: 100%;
 }
 
-/* Mantém o verde oficial no ícone do WhatsApp */
-.btn-secundario i.fa-whatsapp {
-  color: #25d366 !important;
+body.light-mode .rodape {
+  color: #52525b;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 /* =========================================
    12. RESPONSIVIDADE (MOBILE - TELAS ATÉ 768px)
 ========================================= */
 @media (max-width: 768px) {
-  /* Ajusta o padding do cabeçalho */
   .cabecalho {
     padding: 20px 20px;
   }
 
-  /* Ajusta a seção Hero (apresentação) para empilhar os elementos */
+  main {
+    padding: 0 20px 40px 20px;
+  }
+
   .apresentacao {
-    flex-direction: column-reverse; /* Foto sobe, texto desce */
+    flex-direction: column-reverse;
+    justify-content: center;
     text-align: center;
-    padding: 20px 20px;
+    padding: 30px 10px;
     margin-bottom: 40px;
   }
 
@@ -785,7 +1034,12 @@ body.light-mode::before {
   }
 
   .apresentacao-conteudo h1 {
-    font-size: 32px;
+    font-size: 28px;
+  }
+
+  .subtitulo {
+    font-size: 14px;
+    letter-spacing: 1px;
   }
 
   .tech-icons,
@@ -794,62 +1048,40 @@ body.light-mode::before {
   }
 
   .apresentacao-imagem img {
-    width: 250px;
-    height: 250px;
+    width: 240px;
+    height: 240px;
   }
 
-  /* -----------------------------------------
-     CORREÇÃO: HABILIDADES NO MOBILE
-  ----------------------------------------- */
   .habilidades-grid {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 15px !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
   }
 
   .habilidade-card {
-    width: 130px !important;
-    height: 130px !important;
-    /* Muda a animação inicial para vir de baixo (evita quebrar o alinhamento) */
-    transform: translateY(50px) !important;
+    width: 130px;
+    height: 130px;
+    transform: translateY(50px);
   }
 
-  /* -----------------------------------------
-     CORREÇÃO: CONTATOS NO MOBILE
-  ----------------------------------------- */
   .contatos-lista {
-    display: flex !important;
-    flex-direction: column !important;
-    flex-wrap: nowrap !important; /* Força a ficar em uma única coluna perfeita */
-    align-items: center !important;
-    gap: 30px !important; /* Aumenta o espaço entre os cartões */
-    height: auto !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
   }
 
   .contato-item,
   a.link-contato {
-    width: 90% !important;
-    max-width: 320px !important;
-    height: auto !important; /* Garante que a caixa cresça se o texto for longo */
-    margin-bottom: 20px !important; /* Espaçamento forçado de segurança */
-    transform: none !important; /* Desliga a animação de movimento no mobile para não encavalar */
+    width: 90%;
+    max-width: 320px;
+    transform: none;
   }
 
-  .contato-item p,
-  a.link-contato p {
-    word-break: break-word;
-    font-size: 15px;
-  }
-
-  /* Ajusta a classe de exibição para o mobile */
   .mostrar {
     opacity: 1 !important;
-    transform: none !important; /* Garante que apareça parado, no lugar certo */
+    transform: none !important;
   }
 
-  /* -----------------------------------------
-     AJUSTES DO MENU
-  ----------------------------------------- */
   .menu-cabecalho {
     right: 20px;
   }
@@ -862,24 +1094,4 @@ body.light-mode::before {
     font-size: 20px;
     padding: 0 20px;
   }
-}
-
-/* =========================================
-   RODAPÉ (FOOTER)
-========================================= */
-.rodape {
-  text-align: center;
-  padding: 25px 20px;
-  margin-top: 60px; /* Dá um respiro depois dos contatos */
-  color: #a8a8b3;
-  font-size: 14px;
-  border-top: 1px solid rgba(229, 46, 46, 0.2); /* Linha sutil em vermelho escuro */
-  background-color: transparent;
-  width: 100%;
-}
-
-/* Ajuste para o Modo Claro */
-body.light-mode .rodape {
-  color: #52525b;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
